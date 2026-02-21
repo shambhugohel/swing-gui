@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.swingd</groupId>
+  <artifactId>swing-gui-test</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <name>swing-gui-test</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+
+    <!-- Test framework versions -->
+    <assertj.swing.version>3.17.1</assertj.swing.version>
+    <junit.version>4.13.2</junit.version>
+    <jemmy.version>2.2.7.5</jemmy.version>
+
+    <!-- Disable headless mode for GUI tests running locally -->
+    <surefire.useSystemClassLoader>true</surefire.useSystemClassLoader>
+  </properties>
+
+  <dependencies>
+
+    <!-- ───────────── AssertJ-Swing ───────────── -->
+    <!-- Core robot + fixtures (also pulls assertj-core) -->
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-swing</artifactId>
+      <version>${assertj.swing.version}</version>
+      <scope>compile</scope>
+    </dependency>
+
+    <!-- JUnit4 runner + GUITestRunner (provides EDT-safe test lifecycle) -->
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-swing-junit</artifactId>
+      <version>${assertj.swing.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- ───────────── JUnit 4 ───────────── -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- ───────────── Jemmy ───────────── -->
+    <!-- Jemmy v2 – NetBeans edition (operators for Swing components) -->
+    <dependency>
+      <groupId>org.netbeans</groupId>
+      <artifactId>jemmy</artifactId>
+      <version>${jemmy.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- ───────────── AssertJ Core (explicit, latest) ───────────── -->
+    <!--  assertj-swing already pulls this in, but being explicit avoids
+          version conflicts when jemmy tests also use assertThat().    -->
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>3.24.2</version>
+      <scope>test</scope>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+    <plugins>
+
+      <!-- ── Compiler ─────────────────────────────────────────────── -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+          <encoding>UTF-8</encoding>
+        </configuration>
+      </plugin>
+
+      <!-- ── Executable JAR ───────────────────────────────────────── -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.3.0</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>com.swingd.App</mainClass>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+
+      <!-- ── Surefire (Test runner) ───────────────────────────────── -->
+      <!--
+        IMPORTANT for Swing tests on macOS:
+          - java.awt.headless must be FALSE (or unset) for real GUI tests.
+          - forkCount=1 / reuseForks=false ensures each test class gets a
+            clean JVM (no leftover EDT state between test classes).
+          - The -Dsun.java2d.noddraw flag avoids GPU issues in CI.
+      -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.1.2</version>
+        <configuration>
+          <forkCount>1</forkCount>
+          <reuseForks>false</reuseForks>
+          <systemPropertyVariables>
+            <!-- MUST be false for real Swing rendering -->
+            <java.awt.headless>false</java.awt.headless>
+            <!-- Stabilises rendering on macOS and Linux CI agents -->
+            <sun.java2d.noddraw>true</sun.java2d.noddraw>
+          </systemPropertyVariables>
+          <!-- Run test classes in sub-packages separately -->
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+
+    </plugins>
+  </build>
+
+</project>

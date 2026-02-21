@@ -1,0 +1,51 @@
+# ── Maven build output ─────────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ── IDE – IntelliJ IDEA ────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ── IDE – VS Code ──────────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ── IDE – Eclipse ──────────────────────────────────────────────────────────
+.classpath
+.project
+.settings/
+bin/
+
+# ── IDE – NetBeans ─────────────────────────────────────────────────────────
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+
+# ── AssertJ-Swing failure screenshots ─────────────────────────────────────
+# AssertJ-Swing saves a PNG on every test failure; keep them out of git
+failed-gui-tests/
+
+# ── macOS ──────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ── Windows ────────────────────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Logs ───────────────────────────────────────────────────────────────────
+*.log
+hs_err_pid*.log
+
+# ── Maven wrapper (optional – include if you add mvnw later) ───────────────
+# .mvn/wrapper/maven-wrapper.jar
