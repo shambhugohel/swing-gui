@@ -1,0 +1,42 @@
+import { RegularExpression, Wildcard } from 'objectmaphelper.js';
+
+export var inventoryManagerGUITestPOCApp = {"caption": "Inventory Manager - GUI Test POC", "type": "com.swingd.App", "visible": true};
+export var inventoryManagerGUITestPOCAddProductJButton = {"caption": "Add Product", "name": "navFormButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCProductNameJLabel = {"caption": "Product Name: *", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCProductNameInputJTextField = {"leftWidget": inventoryManagerGUITestPOCProductNameJLabel, "name": "productNameInput", "type": "javax.swing.JTextField", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCCategoryJLabel = {"caption": "Category: *", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCCategoryComboBoxJComboBox = {"leftWidget": inventoryManagerGUITestPOCCategoryJLabel, "name": "categoryComboBox", "type": "javax.swing.JComboBox", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCComboBoxListJList = {"basetype": "javax.swing.JList", "name": "ComboBox.list", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCEntryFormPanelJPanel = {"name": "entryFormPanel", "type": "javax.swing.JPanel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCPriceJLabel = {"caption": "Price (£): *", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCPriceInputJTextField = {"leftWidget": inventoryManagerGUITestPOCPriceJLabel, "name": "priceInput", "type": "javax.swing.JTextField", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCSaveProductJButton = {"caption": "Save Product", "name": "saveProductButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var savedJDialog = {"caption": "Saved", "type": "javax.swing.JDialog", "visible": true};
+export var savedOKJButton = {"caption": "OK", "name": "OptionPane.button", "type": "javax.swing.JButton", "visible": true, "window": savedJDialog};
+export var inventoryManagerGUITestPOCInventoryTableJTable = {"name": "inventoryTable", "type": "javax.swing.JTable", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCEditRowJButton = {"caption": "Edit Row", "name": "editButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var updatedJDialog = {"caption": "Updated", "type": "javax.swing.JDialog", "visible": true};
+export var updatedOKJButton = {"caption": "OK", "name": "OptionPane.button", "type": "javax.swing.JButton", "visible": true, "window": updatedJDialog};
+export var inventoryManagerGUITestPOCViewTableJButton = {"caption": "View Table", "name": "navViewButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCSearchJButton = {"caption": "Search", "name": "navSearchButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCSearchJLabel = {"caption": "Search:", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCSearchInputJTextField = {"leftWidget": inventoryManagerGUITestPOCSearchJLabel, "name": "searchInput", "type": "javax.swing.JTextField", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCClearJButton = {"caption": "Clear", "name": "clearSearchButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCComboPopupPopupBasicComboPopup = {"name": "ComboPopup.popup", "type": "javax.swing.plaf.basic.BasicComboPopup", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCNavigationBarJPanel = {"name": "navigationBar", "type": "javax.swing.JPanel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var inventoryManagerGUITestPOCDeleteRowJButton = {"caption": "Delete Row", "name": "deleteButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var confirmDeleteJDialog = {"caption": "Confirm Delete", "type": "javax.swing.JDialog", "visible": true};
+export var confirmDeleteYesJButton = {"caption": "Yes", "name": "OptionPane.button", "type": "javax.swing.JButton", "visible": true, "window": confirmDeleteJDialog};
+export var inventoryManagerGUITestPOCFilterJButton = {"caption": "Filter", "name": "searchButton", "type": "javax.swing.JButton", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var noSelectionJDialog = {"caption": "No Selection", "type": "javax.swing.JDialog", "visible": true};
+export var noSelectionOKJButton = {"caption": "OK", "name": "OptionPane.button", "type": "javax.swing.JButton", "visible": true, "window": noSelectionJDialog};
+
+//--- MANUALLY ADDED DEFINITIONS FOR MISSING ELEMENTS ---
+export var statusLabelJLabel = {"name": "statusLabel", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var statusBarJLabel = {"name": "statusBar", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var countLabelJLabel = {"name": "countLabel", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var productIdInputJLabel = {"name": "productIdInput", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var validationLabelJLabel = {"name": "validationLabel", "type": "javax.swing.JLabel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var searchResultTableJTable = {"name": "searchResultTable", "type": "javax.swing.JTable", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var searchCardJPanel = {"name": "searchCard", "type": "javax.swing.JPanel", "visible": true, "window": inventoryManagerGUITestPOCApp};
+export var confirmDeleteNoJButton = {"caption": "No", "name": "OptionPane.button", "type": "javax.swing.JButton", "visible": true, "window": confirmDeleteJDialog};
